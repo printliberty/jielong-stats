@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}工作台 · 接龙采购统计台{% endblock %}
+{% block body_class %}admin-body{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="接龙采购统计台">
+      <span class="brand-mark">接</span>
+      <span class="brand-copy">
+        <strong>接龙采购</strong>
+        <small>统计台 · ORDER DESK</small>
+      </span>
+    </a>
+
+    <div class="side-campaign">
+      <label for="side-campaign-select">当前活动</label>
+      <select id="side-campaign-select" class="select-dark" aria-label="切换活动"></select>
+      <button class="btn btn-side-new" type="button" data-action="open-new-campaign">
+        <svg class="icon"><use href="#i-plus"></use></svg>
+        新一期活动
+      </button>
+    </div>
+
+    <nav class="side-nav" aria-label="主导航">
+      <a href="#overview" data-view-link="overview">
+        <svg class="icon"><use href="#i-dashboard"></use></svg>
+        <span>工作台</span>
+      </a>
+      <a href="#summary" data-view-link="summary">
+        <svg class="icon"><use href="#i-chart"></use></svg>
+        <span>统计汇总</span>
+      </a>
+      <a href="#chains" data-view-link="chains">
+        <svg class="icon"><use href="#i-list"></use></svg>
+        <span>接龙记录</span>
+      </a>
+      <a href="#branches" data-view-link="branches">
+        <svg class="icon"><use href="#i-building"></use></svg>
+        <span>支局管理</span>
+      </a>
+      <a href="#products" data-view-link="products">
+        <svg class="icon"><use href="#i-box"></use></svg>
+        <span>商品设置</span>
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-tip">
+        <svg class="icon"><use href="#i-info"></use></svg>
+        <p>一个支局可以提交多条接龙，平台会按“支局 × 商品”自动合并。</p>
+      </div>
+      <div class="side-ai" id="side-ai-status"><span class="ai-dot"></span><span>AI识别：检查中</span></div>
+      <small>数据安全存储 · 请定期备份</small>
+      {% if auth_enabled %}
+      <a class="side-logout" href="/logout">退出管理</a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="mobile-brand">
+        <span class="brand-mark small">接</span>
+        <span>
+          <strong>接龙采购统计台</strong>
+          <small>微信接龙 · 自动统计</small>
+        </span>
+      </div>
+      <div class="topbar-campaign">
+        <select id="mobile-campaign-select" class="select-mobile" aria-label="切换活动"></select>
+        <button class="icon-btn light" type="button" data-action="open-new-campaign" aria-label="新建活动" title="新建活动">
+          <svg class="icon"><use href="#i-plus"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="loading-card">
+        <span class="spinner"></span>
+        <div>正在打开统计台…</div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

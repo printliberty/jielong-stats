@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · 接龙采购统计台{% endblock %}
+{% block body_class %}message-body{% endblock %}
+{% block content %}
+<main class="message-page">
+  <section class="message-card">
+    <div class="message-mark">接</div>
+    <span class="eyebrow">接龙采购统计台</span>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a class="btn btn-primary" href="/">
+      <svg class="icon"><use href="#i-arrow-left"></use></svg>
+      返回管理首页
+    </a>
+  </section>
+</main>
+{% endblock %}

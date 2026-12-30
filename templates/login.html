@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}管理员登录 · 接龙采购统计台{% endblock %}
+{% block body_class %}message-body{% endblock %}
+{% block content %}
+<main class="message-page">
+  <section class="message-card login-card">
+    <div class="message-mark">接</div>
+    <span class="eyebrow">接龙采购统计台</span>
+    <h1>管理员登录</h1>
+    <p>管理端包含全部支局的采购数据，请输入管理员口令后继续。支局填报链接不需要登录。</p>
+    {% if error %}
+    <div class="form-error" style="margin-bottom:14px">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="{{ url_for('login') }}" class="login-form">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <div class="field">
+        <label for="admin-password">管理员口令</label>
+        <input id="admin-password" class="input" type="password" name="password" autocomplete="current-password" autofocus required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">
+        <svg class="icon"><use href="#i-check"></use></svg>
+        进入管理端
+      </button>
+    </form>
+  </section>
+</main>
+{% endblock %}
